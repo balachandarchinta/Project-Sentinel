@@ -1,0 +1,30 @@
+# Build artifacts
+target/
+*.class
+*.jar
+*.war
+*.ear
+node_modules/
+dist/
+.gradle/
+build/
+
+# Local databases and indexes
+*.db
+*.db.t
+*.log
+data/
+logs/
+
+# IDE configurations
+.idea/
+*.iml
+.vscode/
+.settings/
+.project/
+.classpath
+.DS_Store
+
+# Local environments
+.env
+.env.local

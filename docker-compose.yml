@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - GATEWAY_AGENTS=http://log-agent-01:8081,http://log-agent-02:8081
+      - GATEWAY_AGENT_SECRET=super-secret-agent-key
+    networks:
+      - log-network
+    volumes:
+      - gateway-data:/app/data
+
+  log-agent-01:
+    build: ./log-agent
+    container_name: log-agent-01
+    ports:
+      - "8081:8081"
+    environment:
+      - AGENT_SERVER_NAME=APP01
+      - AGENT_LOG_DIR=/var/log/app
+      - AGENT_INDEX_DB_PATH=/app/data/agent-index.db
+      - AGENT_SECURITY_SECRET=super-secret-agent-key
+    volumes:
+      - ./logs/app01:/var/log/app
+      - agent01-data:/app/data
+    networks:
+      - log-network
+
+  log-agent-02:
+    build: ./log-agent
+    container_name: log-agent-02
+    ports:
+      - "8082:8081"
+    environment:
+      - AGENT_SERVER_NAME=APP02
+      - AGENT_LOG_DIR=/var/log/app
+      - AGENT_INDEX_DB_PATH=/app/data/agent-index.db
+      - AGENT_SECURITY_SECRET=super-secret-agent-key
+    volumes:
+      - ./logs/app02:/var/log/app
+      - agent02-data:/app/data
+    networks:
+      - log-network
+
+volumes:
+  gateway-data:
+  agent01-data:
+  agent02-data:
+
+networks:
+  log-network:
+    driver: bridge
